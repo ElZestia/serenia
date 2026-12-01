@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Payments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [{ "key": "baseUrl", "value": "https://api.pay.test" }],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Admin",
+          "item": [
+            {
+              "name": "List admins",
+              "request": {
+                "method": "GET",
+                "url": { "raw": "{{baseUrl}}/admins?page=1", "query": [{ "key": "page", "value": "1" }] },
+                "header": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Create charge",
+      "event": [{ "listen": "prerequest", "script": { "exec": ["console.log(1)"], "type": "text/javascript" } }],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/charges",
+        "header": [{ "key": "X-Debug", "value": "1", "disabled": true }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 100\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "user", "value": "me" },
+            { "key": "pw", "value": "x", "disabled": true }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upload receipt",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/receipts",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "/tmp/a.png" },
+            { "key": "note", "value": "x", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/s?q=1", "query": [{ "key": "q", "value": "1" }] },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            { "key": "key", "value": "X-Key" },
+            { "key": "value", "value": "k123" },
+            { "key": "in", "value": "header" }
+          ]
+        }
+      }
+    }
+  ]
+}

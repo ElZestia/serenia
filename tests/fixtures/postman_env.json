@@ -1,0 +1,9 @@
+{
+  "id": "3f1c",
+  "name": "Staging",
+  "values": [
+    { "key": "baseUrl", "value": "https://stg.pay.test", "enabled": true },
+    { "key": "token", "value": "sk_live_1", "type": "secret", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

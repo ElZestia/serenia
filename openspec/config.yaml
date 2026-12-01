@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Pure-Rust desktop API client. UI toolkit is Rune (github.com/anomalyco/rune), pre-release,
+  pinned to one dev rev for rune, rune-kit and every [patch.crates-io] entry; bump only deliberately.
+  Designs and tasks must cover macOS, Windows and Linux.
+  Only src/ui/ and src/main.rs may import rune or rune_kit; all other logic is plain Rust with unit tests.
+  Git is used only through the installed git CLI with GIT_TERMINAL_PROMPT=0.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

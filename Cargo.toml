@@ -1,0 +1,49 @@
+[package]
+name = "serenia"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "A git-backed API client"
+license = "AGPL-3.0-only"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0", features = ["native-file-dialog"] }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "multipart"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+serde_yaml_ng = "0.10"
+anyhow = "1"
+dirs = "5"
+mime_guess = "2"
+shell-words = "1"
+gethostname = "0.5"
+humantime = "2"
+base64 = "0.22"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+tiny_http = "0.12"
+
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "a781228377ff30e0335d26a5ed57d6c16e78d3c0" }
+
+# Installers: `cargo packager --release` (cargo install cargo-packager --locked). Output goes to dist/.
+[package.metadata.packager]
+product-name = "Serenia"
+identifier = "com.serenia.app"
+out-dir = "dist"
+category = "DeveloperTool"
+before-packaging-command = "cargo build --release"
+icons = ["assets/icons/32.png", "assets/icons/128.png", "assets/icons/256.png", "assets/icons/512.png", "assets/icons/icon.icns", "assets/icons/icon.ico"]

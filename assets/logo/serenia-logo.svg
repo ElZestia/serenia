@@ -1,0 +1,18 @@
+<!-- Light lockup for dark backgrounds. The wordmark is live text: it renders in Cormorant Garamond only where that font is installed. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 120" width="404" height="120" role="img" aria-label="Serenia">
+  <defs>
+    <clipPath id="serenia-crescent">
+      <path d="M50.19 18.39 A44 44 0 1 0 96.84 78.37 A38 38 0 0 1 50.19 18.39 Z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(0 4) scale(0.9333)">
+    <g clip-path="url(#serenia-crescent)">
+      <rect x="0" y="0" width="120" height="40" fill="#4A6DAA"/>
+      <rect x="0" y="40" width="120" height="22" fill="#6488C4"/>
+      <rect x="0" y="62" width="120" height="22" fill="#87A8DB"/>
+      <rect x="0" y="84" width="120" height="36" fill="#BCD0EE"/>
+    </g>
+    <path d="M94 20 C95 27 97 29 104 30 C97 31 95 33 94 40 C93 33 91 31 84 30 C91 29 93 27 94 20 Z" fill="#F3D9A4"/>
+  </g>
+  <text x="136" y="83" font-family="'Cormorant Garamond', Georgia, serif" font-weight="500" font-size="72" letter-spacing="2.9" fill="#EEF2FA">Serenia</text>
+</svg>
